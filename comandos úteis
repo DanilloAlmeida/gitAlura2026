@@ -1,0 +1,18 @@
+npm.cmd install -g @angular/cli
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+npm install
+npm.cmd start -- --open
+ng serve --open
+
+reduzindo prompt:
+Se for Bash
+	o prompt é controlado por PS1. Para deixá-lo bem curto:
+	PS1='$ '
+
+Se for PowerShell
+	para adicionar a pasta atual:
+	function prompt { "PS> " }
+    	function prompt { "PS $([System.IO.Path]::GetFileName($PWD.Path.TrimEnd('\')))> " }
+
+criando componentes:
+  ng g c componentes/pensamentos/listar-pensamento
