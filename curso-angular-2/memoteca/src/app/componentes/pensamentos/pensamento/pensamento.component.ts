@@ -9,7 +9,8 @@ export class PensamentoComponent implements OnInit {
 
   @Input()
   pensamento = {
-    conteudo: 'I love Angular',
+    // será que posso comentar?
+    conteudo: 'I love Angular - Sera que esse vai aparecer?',
     autoria: 'Nayane',
     modelo: 'modelo3'
   };
