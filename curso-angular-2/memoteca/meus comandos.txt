@@ -5,9 +5,15 @@ npm.cmd start -- --open
 ng serve --open
 
 reduzindo prompt:
-  function prompt { "PS> " }
-  para adicionar a pasta atual:
-    function prompt { "PS $([System.IO.Path]::GetFileName($PWD.Path.TrimEnd('\')))> " }
+Se for Bash
+	o prompt é controlado por PS1. Para deixá-lo bem curto:
+	1) PS1='$ '
+  2) PS1='\W $ '    [adiciona a pasta atual]
+
+Se for PowerShell
+	para adicionar a pasta atual:
+	1) function prompt { "PS> " }
+  2) function prompt { "PS $([System.IO.Path]::GetFileName($PWD.Path.TrimEnd('\')))> " }
 
 criando componentes:
   ng g c componentes/pensamentos/listar-pensamento

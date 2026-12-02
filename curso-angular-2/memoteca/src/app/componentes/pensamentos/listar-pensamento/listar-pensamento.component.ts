@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { Pensamento } from '../pensamento/pensamento';
+import { PensamentoService } from '../pensamento.service';
 
 @Component({
   selector: 'app-listar-pensamento',
@@ -7,33 +9,15 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ListarPensamentoComponent implements OnInit {
 
-  listaPensamentos = [
-    {
-      conteudo: 'escrito em listar-pensamento',
-      autoria: 'Nayane',
-      modelo: 'modelo3'
-    },
-    {
-      conteudo: 'escrito em listar-pensamento 2',
-      autoria: 'Nayane 2',
-      modelo: 'modelo2'
-    },
-    {
-      conteudo: 'escrito em listar-pensamento 3',
-      autoria: 'Nayane 3',
-      modelo: 'modelo3'
-    },
-    {
-      conteudo: 'escrito em listar-pensamento 4',
-      autoria: 'Nayane 4',
-      modelo: 'modelo1'
-    }
+  listaPensamentos: Pensamento[] = [];
 
-  ];
-
-  constructor() { }
+  constructor(private pensamentoService: PensamentoService) { }
 
   ngOnInit(): void {
+
+    this.pensamentoService.listar().subscribe((listaPensamentos) => {
+      this.listaPensamentos = listaPensamentos;
+    });
   }
 
 }

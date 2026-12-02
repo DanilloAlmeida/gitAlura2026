@@ -1,4 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { Pensamento } from '../pensamento/pensamento';
+import { PensamentoService } from '../pensamento.service';
+import { Router } from '@angular/router';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-criar-pensamento',
@@ -6,25 +10,33 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./criar-pensamento.component.css']
 })
 export class CriarPensamentoComponent implements OnInit {
-[x: string]: any;
 
-  pensamento = {
-    id: '1',
-    conteudo: 'Aprender Angular',
-    autoria: 'Eu mesmo',
-    modelo: ''
-  };
+  formulario!: FormGroup;
 
-  constructor() { }
+  constructor(
+    private pensamentoService: PensamentoService,
+    private router: Router,
+    private formBuilder: FormBuilder
+  ) { }
 
   ngOnInit(): void {
+    this.formulario = this.formBuilder.group({
+      conteudo: ['', [Validators.required]],
+      autoria: ['', [Validators.required]],
+      modelo: ['modelo1']
+    });
   }
 
   criarPensamento() {
-    alert('Pensamento criado com sucesso!');
+    if (this.formulario.valid){
+      this.pensamentoService.criar(this.formulario.value).subscribe(() => {
+        this.router.navigate(['/listarPensamento']);
+      });
+    }
   }
   cancelar() {
-    alert('ação cancelada!');
+    this.router.navigate(['/listarPensamento']);
+
   }
 
 }
