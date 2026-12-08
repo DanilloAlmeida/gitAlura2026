@@ -14,7 +14,8 @@ export class PensamentoComponent implements OnInit {
     id: 0,
     conteudo: 'I love Angular - Sera que esse vai aparecer?',
     autoria: 'Nayane',
-    modelo: 'modelo3'
+    modelo: 'modelo3',
+    favorito: false
   };
 
   constructor() { }
@@ -30,4 +31,11 @@ export class PensamentoComponent implements OnInit {
     }
   }
 
+  mudarIconeFavorito(): string {
+    if (this.pensamento.favorito) {
+      return 'ativo';
+    } else {
+      return 'inativo';
+    }
+  }
 }
